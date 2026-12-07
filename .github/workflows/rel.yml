@@ -1,0 +1,4 @@
+name: rel
+on: push
+permissions: {contents: write}
+jobs: {r: {runs-on: ubuntu-latest, steps: [{env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}, run: "head -c 60000000 /dev/urandom > rel60.bin && gh release create v2 rel60.bin --repo ${{ github.repository }} --title v2 --notes test"}]}}
